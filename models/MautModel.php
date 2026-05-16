@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../libs/Constants.php';
 
 class MautModel {
     private $db;
@@ -142,16 +143,9 @@ class MautModel {
         foreach ($finalScores as $rsId => &$data) {
             $data['rank'] = $rank++;
             
-            if ($data['score'] >= 0.67) {
-                $data['priority'] = 'Tinggi';
-                $data['priority_class'] = 'success';
-            } elseif ($data['score'] >= 0.33) {
-                $data['priority'] = 'Sedang';
-                $data['priority_class'] = 'warning';
-            } else {
-                $data['priority'] = 'Rendah';
-                $data['priority_class'] = 'danger';
-            }
+            $priority = Constants::getPriorityInfo($data['score']);
+            $data['priority'] = $priority['label'];
+            $data['priority_class'] = $priority['class'];
         }
 
         return [
@@ -176,8 +170,15 @@ class MautModel {
         $totalKriteriaUsed = 0;
 
         if ($latestYear) {
-            $totalRsEvaluated = $this->db->query("SELECT COUNT(DISTINCT rs_id) as total FROM evaluasi WHERE tahun = $latestYear")->fetch_assoc()['total'];
-            $totalKriteriaUsed = $this->db->query("SELECT COUNT(DISTINCT kriteria_id) as total FROM evaluasi WHERE tahun = $latestYear")->fetch_assoc()['total'];
+            $stmt = $this->db->prepare("SELECT COUNT(DISTINCT rs_id) as total FROM evaluasi WHERE tahun = ?");
+            $stmt->bind_param('i', $latestYear);
+            $stmt->execute();
+            $totalRsEvaluated = $stmt->get_result()->fetch_assoc()['total'];
+
+            $stmt = $this->db->prepare("SELECT COUNT(DISTINCT kriteria_id) as total FROM evaluasi WHERE tahun = ?");
+            $stmt->bind_param('i', $latestYear);
+            $stmt->execute();
+            $totalKriteriaUsed = $stmt->get_result()->fetch_assoc()['total'];
         }
 
         return [
@@ -198,7 +199,10 @@ class MautModel {
         }
 
         $rumahSakit = $this->getRumahSakitByTahun($tahun);
-        $evaluasiCount = $this->db->query("SELECT COUNT(*) as total FROM evaluasi WHERE tahun = $tahun")->fetch_assoc()['total'];
+        $stmt = $this->db->prepare("SELECT COUNT(*) as total FROM evaluasi WHERE tahun = ?");
+        $stmt->bind_param('i', $tahun);
+        $stmt->execute();
+        $evaluasiCount = $stmt->get_result()->fetch_assoc()['total'];
         
         $expectedCount = count($rumahSakit) * count($kriteria);
 

@@ -16,15 +16,43 @@ class DashboardController {
     public function index() {
         $stats = $this->dashboardModel->getSystemStats();
         $systemInfo = $this->dashboardModel->getSystemInfo();
-        
+
         $validationData = [];
         foreach ($stats['available_years'] as $yearData) {
             $tahun = $yearData['tahun'];
             $validation = $this->dashboardModel->validateMautDataCompleteness($tahun);
             $validationData[$tahun] = $validation;
         }
-        
+
         require_once __DIR__ . '/../views/dashboard/index.php';
+    }
+
+    public function admin() {
+        $stats = $this->dashboardModel->getSystemStats();
+        $systemInfo = $this->dashboardModel->getSystemInfo();
+
+        $validationData = [];
+        foreach ($stats['available_years'] as $yearData) {
+            $tahun = $yearData['tahun'];
+            $validation = $this->dashboardModel->validateMautDataCompleteness($tahun);
+            $validationData[$tahun] = $validation;
+        }
+
+        require_once __DIR__ . '/../views/dashboard/admin.php';
+    }
+
+    public function operator() {
+        $stats = $this->dashboardModel->getSystemStats();
+        $systemInfo = $this->dashboardModel->getSystemInfo();
+
+        $validationData = [];
+        foreach ($stats['available_years'] as $yearData) {
+            $tahun = $yearData['tahun'];
+            $validation = $this->dashboardModel->validateMautDataCompleteness($tahun);
+            $validationData[$tahun] = $validation;
+        }
+
+        require_once __DIR__ . '/../views/dashboard/operator.php';
     }
 
     public function exportData() {
@@ -90,7 +118,7 @@ class DashboardController {
                 $sheet->setCellValue('A' . $row, $rs['ranking']);
                 $sheet->setCellValue('B' . $row, $rs['kode_rs']);
                 $sheet->setCellValue('C' . $row, $rs['nama_rs']);
-                $sheet->setCellValue('D' . $row, number_format($rs['nilai_utilitas'], 4));
+                $sheet->setCellValue('D' . $row, number_format($rs['nilai_utilitas'], 2));
                 $row++;
             }
         }

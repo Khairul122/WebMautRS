@@ -91,7 +91,7 @@
                                           <div>
                                             <span class="badge badge-primary mb-1"><?= htmlspecialchars($rsData['rs_info']['kode_rs']) ?></span>
                                             <br><strong><?= htmlspecialchars($rsData['rs_info']['nama_rs']) ?></strong>
-                                            <br><small class="text-success">Skor: <?= number_format($rsData['score'], 4) ?></small>
+                                            <br><small class="text-success">Skor: <?= number_format($rsData['score'], 2) ?></small>
                                           </div>
                                         <?php else: ?>
                                           <span class="text-muted">-</span>
@@ -134,17 +134,17 @@
                                     <td class="text-center"><?= $data['total_rs'] ?></td>
                                     <td class="text-center">
                                       <span class="text-success fw-bold">
-                                        <?= number_format(max(array_column($data['top_rs'], 'score')), 4) ?>
+                                        <?= number_format(max(array_column($data['top_rs'], 'score')), 2) ?>
                                       </span>
                                     </td>
                                     <td class="text-center">
                                       <span class="text-danger fw-bold">
-                                        <?= number_format(min(array_column($data['top_rs'], 'score')), 4) ?>
+                                        <?= number_format(min(array_column($data['top_rs'], 'score')), 2) ?>
                                       </span>
                                     </td>
                                     <td class="text-center">
                                       <span class="text-info fw-bold">
-                                        <?= number_format(array_sum(array_column($data['top_rs'], 'score')) / count($data['top_rs']), 4) ?>
+                                        <?= number_format(array_sum(array_column($data['top_rs'], 'score')) / count($data['top_rs']), 2) ?>
                                       </span>
                                     </td>
                                     <td class="text-center">
@@ -190,7 +190,7 @@
                                   foreach ($comparisons as $data) {
                                     $allScores = array_merge($allScores, array_column($data['top_rs'], 'score'));
                                   }
-                                  echo number_format(max($allScores), 4);
+                                  echo number_format(max($allScores), 2);
                                   ?>
                                 </span>
                               </div>

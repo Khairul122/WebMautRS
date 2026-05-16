@@ -82,7 +82,7 @@
                                       </div>
                                     </td>
                                     <td>
-                                      <span class="fw-bold text-primary"><?= number_format($data['score'], 4) ?></span>
+                                      <span class="fw-bold text-primary"><?= number_format($data['score'], 2) ?></span>
                                     </td>
                                     <td>
                                       <span class="badge badge-<?= $data['priority_class'] ?>">
@@ -203,7 +203,7 @@
                                     </td>
                                     <?php foreach ($result['kriteria'] as $kriteria): ?>
                                       <td class="text-center">
-                                        <span class="fw-bold text-success"><?= number_format($data['normalized'][$kriteria['id']] ?? 0, 4) ?></span>
+                                        <span class="fw-bold text-success"><?= number_format($data['normalized'][$kriteria['id']] ?? 0, 2) ?></span>
                                         <br>
                                         <small class="text-muted">
                                           <?php 
@@ -255,6 +255,9 @@
                                       <strong>Skor Akhir</strong>
                                       <br><small>Σ Bobot</small>
                                     </th>
+                                    <th class="text-center bg-warning text-dark">
+                                      <strong>Ranking</strong>
+                                    </th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -266,19 +269,30 @@
                                     </td>
                                     <?php foreach ($result['kriteria'] as $kriteria): ?>
                                       <td class="text-center">
-                                        <span class="fw-bold text-primary"><?= number_format($data['weighted'][$kriteria['id']] ?? 0, 4) ?></span>
+                                        <span class="fw-bold text-primary"><?= number_format($data['weighted'][$kriteria['id']] ?? 0, 2) ?></span>
                                         <br>
                                         <small class="text-muted">
-                                          <?= number_format($data['normalized'][$kriteria['id']] ?? 0, 4) ?> × <?= number_format($kriteria['bobot'], 2) ?>
+                                          <?= number_format($data['normalized'][$kriteria['id']] ?? 0, 2) ?> × <?= number_format($kriteria['bobot'], 2) ?>
                                         </small>
                                       </td>
                                     <?php endforeach; ?>
                                     <td class="text-center bg-light">
                                       <span class="fw-bold text-primary" style="font-size: 1.1em;">
-                                        <?= number_format($data['score'], 4) ?>
+                                        <?= number_format($data['score'], 2) ?>
                                       </span>
                                       <br>
                                       <span class="badge badge-<?= $data['priority_class'] ?>"><?= $data['priority'] ?></span>
+                                    </td>
+                                    <td class="text-center">
+                                      <?php if ($data['rank'] == 1): ?>
+                                        <span class="badge badge-warning" style="font-size: 1em;">
+                                          <i class="mdi mdi-trophy"></i> #<?= $data['rank'] ?>
+                                        </span>
+                                      <?php elseif ($data['rank'] <= 3): ?>
+                                        <span class="badge badge-info" style="font-size: 1em;">#<?= $data['rank'] ?></span>
+                                      <?php else: ?>
+                                        <span class="badge badge-secondary" style="font-size: 1em;">#<?= $data['rank'] ?></span>
+                                      <?php endif; ?>
                                     </td>
                                   </tr>
                                   <?php endforeach; ?>
@@ -351,15 +365,15 @@
                               </div>
                               <div class="d-flex justify-content-between mb-2">
                                 <span>Skor Tertinggi:</span>
-                                <span class="fw-bold text-success"><?= number_format(max(array_column($result['final_scores'], 'score')), 4) ?></span>
+                                <span class="fw-bold text-success"><?= number_format(max(array_column($result['final_scores'], 'score')), 2) ?></span>
                               </div>
                               <div class="d-flex justify-content-between mb-2">
                                 <span>Skor Terendah:</span>
-                                <span class="fw-bold text-danger"><?= number_format(min(array_column($result['final_scores'], 'score')), 4) ?></span>
+                                <span class="fw-bold text-danger"><?= number_format(min(array_column($result['final_scores'], 'score')), 2) ?></span>
                               </div>
                               <div class="d-flex justify-content-between">
                                 <span>Rata-rata Skor:</span>
-                                <span class="fw-bold text-info"><?= number_format(array_sum(array_column($result['final_scores'], 'score')) / count($result['final_scores']), 4) ?></span>
+                                <span class="fw-bold text-info"><?= number_format(array_sum(array_column($result['final_scores'], 'score')) / count($result['final_scores']), 2) ?></span>
                               </div>
                             </div>
                             

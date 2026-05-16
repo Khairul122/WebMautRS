@@ -229,10 +229,10 @@
                                       <td><?= $saved['total_rs'] ?> RS</td>
                                       <td>
                                         <small>
-                                          <?= number_format($saved['min_score'], 3) ?> - <?= number_format($saved['max_score'], 3) ?>
+                                          <?= number_format($saved['min_score'], 2) ?> - <?= number_format($saved['max_score'], 2) ?>
                                         </small>
                                       </td>
-                                      <td><?= number_format($saved['avg_score'], 3) ?></td>
+                                      <td><?= number_format($saved['avg_score'], 2) ?></td>
                                       <td>
                                         <a href="index.php?controller=Maut&action=showSaved&tahun=<?= $saved['tahun'] ?>" 
                                            class="btn btn-xs btn-outline-primary">

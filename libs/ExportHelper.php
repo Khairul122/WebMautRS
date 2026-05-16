@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/Constants.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -37,15 +38,10 @@ class ExportHelper {
         
         $priorityCounts = ['Tinggi' => 0, 'Sedang' => 0, 'Rendah' => 0];
         foreach ($hasilMaut as $data) {
-            if ($data['nilai_utilitas'] >= 0.67) {
-                $priorityCounts['Tinggi']++;
-            } elseif ($data['nilai_utilitas'] >= 0.33) {
-                $priorityCounts['Sedang']++;
-            } else {
-                $priorityCounts['Rendah']++;
-            }
+            $p = Constants::getPriorityInfo($data['nilai_utilitas']);
+            $priorityCounts[$p['label']]++;
         }
-        
+
         $pdf->SetFont('helvetica', 'B', 12);
         $pdf->Cell(0, 8, 'RINGKASAN HASIL', 0, 1, 'L');
         $pdf->SetFont('helvetica', '', 10);
@@ -72,19 +68,12 @@ class ExportHelper {
         
         $pdf->SetFont('helvetica', '', 8);
         foreach ($hasilMaut as $data) {
-            $priority = '';
-            if ($data['nilai_utilitas'] >= 0.67) {
-                $priority = 'Tinggi';
-            } elseif ($data['nilai_utilitas'] >= 0.33) {
-                $priority = 'Sedang';
-            } else {
-                $priority = 'Rendah';
-            }
-            
+            $priority = Constants::getPriorityInfo($data['nilai_utilitas'])['label'];
+
             $pdf->Cell(15, 6, $data['ranking'], 1, 0, 'C');
             $pdf->Cell(25, 6, $data['kode_rs'], 1, 0, 'C');
             $pdf->Cell(80, 6, substr($data['nama_rs'], 0, 45), 1, 0, 'L');
-            $pdf->Cell(25, 6, number_format($data['nilai_utilitas'], 4), 1, 0, 'C');
+            $pdf->Cell(25, 6, number_format($data['nilai_utilitas'], 2), 1, 0, 'C');
             $pdf->Cell(25, 6, $priority, 1, 1, 'C');
         }
         
@@ -144,15 +133,8 @@ class ExportHelper {
         
         $row = 4;
         foreach ($result['final_scores'] as $rsId => $data) {
-            $priority = '';
-            if ($data['score'] >= 0.67) {
-                $priority = 'Tinggi';
-            } elseif ($data['score'] >= 0.33) {
-                $priority = 'Sedang';
-            } else {
-                $priority = 'Rendah';
-            }
-            
+            $priority = Constants::getPriorityInfo($data['score'])['label'];
+
             $sheet->setCellValue('A' . $row, $data['rank']);
             $sheet->setCellValue('B' . $row, $data['rs_info']['kode_rs']);
             $sheet->setCellValue('C' . $row, $data['rs_info']['nama_rs']);
@@ -351,13 +333,8 @@ class ExportHelper {
         
         $priorityCounts = ['Tinggi' => 0, 'Sedang' => 0, 'Rendah' => 0];
         foreach ($result['final_scores'] as $data) {
-            if ($data['score'] >= 0.67) {
-                $priorityCounts['Tinggi']++;
-            } elseif ($data['score'] >= 0.33) {
-                $priorityCounts['Sedang']++;
-            } else {
-                $priorityCounts['Rendah']++;
-            }
+            $p = Constants::getPriorityInfo($data['score']);
+            $priorityCounts[$p['label']]++;
         }
         
         $sheet->setCellValue('A12', 'Distribusi Prioritas:');
@@ -399,15 +376,8 @@ class ExportHelper {
         
         $row = 4;
         foreach ($hasilMaut as $data) {
-            $priority = '';
-            if ($data['nilai_utilitas'] >= 0.67) {
-                $priority = 'Tinggi';
-            } elseif ($data['nilai_utilitas'] >= 0.33) {
-                $priority = 'Sedang';
-            } else {
-                $priority = 'Rendah';
-            }
-            
+            $priority = Constants::getPriorityInfo($data['nilai_utilitas'])['label'];
+
             $sheet->setCellValue('A' . $row, $data['ranking']);
             $sheet->setCellValue('B' . $row, $data['kode_rs']);
             $sheet->setCellValue('C' . $row, $data['nama_rs']);
@@ -421,13 +391,8 @@ class ExportHelper {
         
         $priorityCounts = ['Tinggi' => 0, 'Sedang' => 0, 'Rendah' => 0];
         foreach ($hasilMaut as $data) {
-            if ($data['nilai_utilitas'] >= 0.67) {
-                $priorityCounts['Tinggi']++;
-            } elseif ($data['nilai_utilitas'] >= 0.33) {
-                $priorityCounts['Sedang']++;
-            } else {
-                $priorityCounts['Rendah']++;
-            }
+            $p = Constants::getPriorityInfo($data['nilai_utilitas']);
+            $priorityCounts[$p['label']]++;
         }
         
         $row += 2;

@@ -79,6 +79,13 @@ $formAction = $isEdit ? 'update' : 'store';
                                         Cost (Semakin rendah semakin baik)
                                       </option>
                                     </select>
+                                    <?php if ($isEdit): ?>
+                                    <div class="alert alert-warning mt-2 py-2">
+                                      <small><i class="mdi mdi-alert me-1"></i>
+                                        <strong>Perhatian:</strong> Mengubah jenis kriteria akan mempengaruhi seluruh hasil perhitungan MAUT. Pastikan perubahan ini sudah sesuai dengan definisi kriteria dalam penelitian.
+                                      </small>
+                                    </div>
+                                    <?php endif; ?>
                                   </div>
                                 </div>
                               </div>

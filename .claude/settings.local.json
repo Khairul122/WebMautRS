@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem *)",
+      "Bash(Remove-Item *)",
+      "Bash(php *)",
+      "Bash(mysql *)",
+      "Bash(grep -o '.\\\\{10\\\\}$')",
+      "Bash(echo \"Rumah sakit inserted: $?\")",
+      "Bash(echo \"Evaluasi inserted: $?\")",
+      "Bash(npx skills *)",
+      "Bash(bun scripts/think.ts --reset)",
+      "Bash(bun scripts/think.ts --thought \"Mulai analisis: Perlu membaca file ODS dan membandingkan dengan logika perhitungan di web. File ODS ada di 'EXCEL MAUT BARU.ods'. Perlu baca: 1\\) Model MAUT di web \\(MautModel.php\\), 2\\) Controller MAUT \\(MautController.php\\), 3\\) Konstanta perhitungan \\(Constants.php\\). Langkah pertama adalah memahami metode MAUT yang diimplementasikan.\" --thoughtNumber 1 --totalThoughts 10 --nextThoughtNeeded true)",
+      "Bash(bun scripts/think.ts --thought 'Telah membaca MautModel.php. Rumus MAUT di web adalah: *)",
+      "Bash(python -c ' *)",
+      "Bash(bun scripts/think.ts --thought 'Sekarang saya punya gambaran lengkap dari ODS. Struktur ODS: *)",
+      "Bash(bun scripts/think.ts --thought 'DITEMUKAN PERBEDAAN KRITIS ANTARA ODS DAN DATABASE: *)",
+      "Bash(bun scripts/think.ts --thought 'Simulasi: Jika data ODS dimasukkan ke database dengan jenis C2=BENEFIT \\(seperti ODS\\), bagaimana hasilnya vs hasil ODS? *)",
+      "Bash(bun scripts/think.ts --thought 'KONFIRMASI TOTAL: Hasil simulasi web dengan data ODS dan C2=BENEFIT IDENTIK 100% dengan hasil ODS! *)",
+      "Bash(where mysql *)",
+      "Bash(dir \"C:\\\\laragon\\\\bin\\\\mysql\\\\\" 2>&1 | head -5)",
+      "Bash(bun scripts/think.ts --thought 'Database sudah diupdate: 16 RS benar, 96 evaluasi benar, C2=benefit. Tapi user masih bilang hasil berbeda. Kemungkinan: *)",
+      "Bash(bun scripts/think.ts --thought 'Setelah cek controller: web selalu menghitung FRESH dari database \\(tidak cache\\). Ketika user klik '\\\\''calculate'\\\\'', controller memanggil calculateMaut\\(\\) yang langsung query database. *)",
+      "Bash(bun scripts/think.ts --thought 'KONFIRMASI: Kalkulasi dari database sekarang menghasilkan nilai IDENTIK dengan ODS! *)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Head -50)"
+    ]
+  }
+}

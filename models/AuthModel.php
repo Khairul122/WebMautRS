@@ -17,7 +17,7 @@ class AuthModel {
     public function checkLogin($username, $password) {
         $user = $this->getUserByUsername($username);
         
-        if ($user && $password == $user['password'] && $user['status'] == 'aktif') {
+        if ($user && password_verify($password, $user['password']) && $user['status'] == 'aktif') {
             $user['user_id'] = $user['id'];
             return $user;
         }
@@ -26,13 +26,14 @@ class AuthModel {
     }
 
     public function createUser($data) {
+        $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
         $stmt = $this->db->prepare("INSERT INTO users (username, password, nama_lengkap, jabatan, status) VALUES (?, ?, ?, ?, 'aktif')");
-        $stmt->bind_param('ssss', $data['username'], $data['password'], $data['nama_lengkap'], $data['jabatan']);
+        $stmt->bind_param('ssss', $data['username'], $hashedPassword, $data['nama_lengkap'], $data['jabatan']);
         return $stmt->execute();
     }
 
     public function isUsernameExists($username) {
         $user = $this->getUserByUsername($username);
-        return $user ? true : false;
+        return (bool)$user;
     }
 }

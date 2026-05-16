@@ -140,7 +140,7 @@
                                         </div>
                                       </td>
                                       <td>
-                                        <span class="fw-bold text-success"><?= number_format($rs['nilai_utilitas'], 4) ?></span>
+                                        <span class="fw-bold text-success"><?= number_format($rs['nilai_utilitas'], 2) ?></span>
                                       </td>
                                     </tr>
                                     <?php endforeach; ?>

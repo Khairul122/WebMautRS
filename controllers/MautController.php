@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../libs/Constants.php';
 
 class MautController {
     private $mautModel;
@@ -41,9 +42,17 @@ class MautController {
         require_once __DIR__ . '/../views/maut/index.php';
     }
 
+    private function _getCalculationResult(int $tahun): ?array {
+        $validation = $this->mautModel->validateMautCalculation($tahun);
+        if (!$validation['is_valid']) {
+            return null;
+        }
+        return $this->mautModel->calculateMaut($tahun);
+    }
+
     public function calculate() {
         $tahun = isset($_GET['tahun']) ? intval($_GET['tahun']) : null;
-        
+
         if (!$tahun) {
             header('Location: index.php?controller=Maut&action=index&error=Tahun harus dipilih');
             return;
@@ -63,7 +72,7 @@ class MautController {
         }
 
         $result = $this->mautModel->calculateMaut($tahun);
-        
+
         if (!$result) {
             header('Location: index.php?controller=Maut&action=index&error=Gagal melakukan perhitungan MAUT');
             return;
@@ -74,22 +83,16 @@ class MautController {
 
     public function detail() {
         $tahun = isset($_GET['tahun']) ? intval($_GET['tahun']) : null;
-        
+
         if (!$tahun) {
             header('Location: index.php?controller=Maut&action=index&error=Tahun harus dipilih');
             return;
         }
 
-        $validation = $this->mautModel->validateMautCalculation($tahun);
-        if (!$validation['is_valid']) {
-            header('Location: index.php?controller=Maut&action=index&error=Data tidak valid untuk perhitungan MAUT');
-            return;
-        }
+        $result = $this->_getCalculationResult($tahun);
 
-        $result = $this->mautModel->calculateMaut($tahun);
-        
         if (!$result) {
-            header('Location: index.php?controller=Maut&action=index&error=Gagal melakukan perhitungan MAUT');
+            header('Location: index.php?controller=Maut&action=index&error=Data tidak valid atau gagal melakukan perhitungan MAUT');
             return;
         }
 
@@ -153,7 +156,7 @@ class MautController {
             $pdf->Cell(15, 6, $data['rank'], 1, 0, 'C');
             $pdf->Cell(25, 6, $data['rs_info']['kode_rs'], 1, 0, 'C');
             $pdf->Cell(80, 6, $data['rs_info']['nama_rs'], 1, 0, 'L');
-            $pdf->Cell(25, 6, number_format($data['score'], 4), 1, 0, 'C');
+            $pdf->Cell(25, 6, number_format($data['score'], 2), 1, 0, 'C');
             $pdf->Cell(25, 6, $data['priority'], 1, 1, 'C');
         }
         
@@ -229,7 +232,7 @@ class MautController {
             $col = 'C';
             foreach ($result['kriteria'] as $kriteria) {
                 $nilai = isset($rsData['normalized'][$kriteria['id']]) ? $rsData['normalized'][$kriteria['id']] : 0;
-                $sheet2->setCellValue($col . $row, number_format($nilai, 4));
+                $sheet2->setCellValue($col . $row, number_format($nilai, 2));
                 $col++;
             }
             $row++;
@@ -253,7 +256,7 @@ class MautController {
             $col = 'C';
             foreach ($result['kriteria'] as $kriteria) {
                 $nilai = isset($rsData['weighted'][$kriteria['id']]) ? $rsData['weighted'][$kriteria['id']] : 0;
-                $sheet3->setCellValue($col . $row, number_format($nilai, 4));
+                $sheet3->setCellValue($col . $row, number_format($nilai, 2));
                 $col++;
             }
             $row++;
@@ -273,7 +276,7 @@ class MautController {
             $sheet4->setCellValue('A' . $row, $data['rank']);
             $sheet4->setCellValue('B' . $row, $data['rs_info']['kode_rs']);
             $sheet4->setCellValue('C' . $row, $data['rs_info']['nama_rs']);
-            $sheet4->setCellValue('D' . $row, number_format($data['score'], 4));
+            $sheet4->setCellValue('D' . $row, number_format($data['score'], 2));
             $sheet4->setCellValue('E' . $row, $data['priority']);
             $row++;
         }
@@ -337,11 +340,11 @@ class MautController {
             $sheet->setCellValue('A' . $row, $data['rank']);
             $sheet->setCellValue('B' . $row, $data['rs_info']['kode_rs']);
             $sheet->setCellValue('C' . $row, $data['rs_info']['nama_rs']);
-            $sheet->setCellValue('D' . $row, number_format($data['score'], 4));
+            $sheet->setCellValue('D' . $row, number_format($data['score'], 2));
             $sheet->setCellValue('E' . $row, $data['priority']);
             $row++;
         }
-        
+
         foreach (range('A', 'E') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
@@ -429,16 +432,9 @@ class MautController {
         }
 
         foreach ($hasilMaut as &$data) {
-            if ($data['nilai_utilitas'] >= 0.67) {
-                $data['priority'] = 'Tinggi';
-                $data['priority_class'] = 'success';
-            } elseif ($data['nilai_utilitas'] >= 0.33) {
-                $data['priority'] = 'Sedang';
-                $data['priority_class'] = 'warning';
-            } else {
-                $data['priority'] = 'Rendah';
-                $data['priority_class'] = 'danger';
-            }
+            $priority = Constants::getPriorityInfo($data['nilai_utilitas']);
+            $data['priority'] = $priority['label'];
+            $data['priority_class'] = $priority['class'];
         }
 
         require_once __DIR__ . '/../views/maut/saved.php';

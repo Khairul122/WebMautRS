@@ -121,9 +121,20 @@ class DashboardModel {
     }
 
     public function validateMautDataCompleteness($tahun) {
-        $rumahSakitCount = $this->db->query("SELECT COUNT(DISTINCT rs_id) as total FROM evaluasi WHERE tahun = $tahun")->fetch_assoc()['total'];
-        $kriteriaCount = $this->db->query("SELECT COUNT(DISTINCT kriteria_id) as total FROM evaluasi WHERE tahun = $tahun")->fetch_assoc()['total'];
-        $evaluasiCount = $this->db->query("SELECT COUNT(*) as total FROM evaluasi WHERE tahun = $tahun")->fetch_assoc()['total'];
+        $stmt = $this->db->prepare("SELECT COUNT(DISTINCT rs_id) as total FROM evaluasi WHERE tahun = ?");
+        $stmt->bind_param('i', $tahun);
+        $stmt->execute();
+        $rumahSakitCount = $stmt->get_result()->fetch_assoc()['total'];
+
+        $stmt = $this->db->prepare("SELECT COUNT(DISTINCT kriteria_id) as total FROM evaluasi WHERE tahun = ?");
+        $stmt->bind_param('i', $tahun);
+        $stmt->execute();
+        $kriteriaCount = $stmt->get_result()->fetch_assoc()['total'];
+
+        $stmt = $this->db->prepare("SELECT COUNT(*) as total FROM evaluasi WHERE tahun = ?");
+        $stmt->bind_param('i', $tahun);
+        $stmt->execute();
+        $evaluasiCount = $stmt->get_result()->fetch_assoc()['total'];
         $expectedCount = $rumahSakitCount * $kriteriaCount;
         
         return [

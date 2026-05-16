@@ -92,7 +92,7 @@
                                       </div>
                                     </td>
                                     <td>
-                                      <span class="fw-bold text-primary"><?= number_format($data['nilai_utilitas'], 6) ?></span>
+                                      <span class="fw-bold text-primary"><?= number_format($data['nilai_utilitas'], 2) ?></span>
                                     </td>
                                     <td>
                                       <span class="badge badge-<?= $data['priority_class'] ?>">
@@ -176,15 +176,15 @@
                               </div>
                               <div class="d-flex justify-content-between mb-2">
                                 <span>Nilai Utilitas Tertinggi:</span>
-                                <span class="fw-bold text-success"><?= number_format(max(array_column($hasilMaut, 'nilai_utilitas')), 4) ?></span>
+                                <span class="fw-bold text-success"><?= number_format(max(array_column($hasilMaut, 'nilai_utilitas')), 2) ?></span>
                               </div>
                               <div class="d-flex justify-content-between mb-2">
                                 <span>Nilai Utilitas Terendah:</span>
-                                <span class="fw-bold text-danger"><?= number_format(min(array_column($hasilMaut, 'nilai_utilitas')), 4) ?></span>
+                                <span class="fw-bold text-danger"><?= number_format(min(array_column($hasilMaut, 'nilai_utilitas')), 2) ?></span>
                               </div>
                               <div class="d-flex justify-content-between mb-2">
                                 <span>Rata-rata Nilai:</span>
-                                <span class="fw-bold text-info"><?= number_format(array_sum(array_column($hasilMaut, 'nilai_utilitas')) / count($hasilMaut), 4) ?></span>
+                                <span class="fw-bold text-info"><?= number_format(array_sum(array_column($hasilMaut, 'nilai_utilitas')) / count($hasilMaut), 2) ?></span>
                               </div>
                               <div class="d-flex justify-content-between">
                                 <span>Tahun Evaluasi:</span>
