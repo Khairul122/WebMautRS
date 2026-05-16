@@ -13,11 +13,6 @@
               <div class="home-tab">
                 <div class="d-sm-flex align-items-center justify-content-between border-bottom">
                   <h4 class="card-title mb-0">Perhitungan MAUT (Multi-Attribute Utility Theory)</h4>
-                  <div>
-                    <a href="index.php?controller=Maut&action=compare" class="btn btn-info btn-sm">
-                      <i class="mdi mdi-chart-line"></i> Perbandingan Tahun
-                    </a>
-                  </div>
                 </div>
                 
                 <?php if (isset($_GET['success'])): ?>

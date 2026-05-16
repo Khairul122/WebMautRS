@@ -362,32 +362,6 @@ class MautController {
         $writer->save('php://output');
     }
 
-    public function compare() {
-        $availableYears = $this->mautModel->getAvailableYears();
-        $comparisons = [];
-        
-        if (count($availableYears) >= 2) {
-            foreach ($availableYears as $yearData) {
-                $tahun = $yearData['tahun'];
-                $validation = $this->mautModel->validateMautCalculation($tahun);
-                
-                if ($validation['is_valid']) {
-                    $result = $this->mautModel->calculateMaut($tahun);
-                    if ($result) {
-                        $topRs = array_slice($result['final_scores'], 0, 3, true);
-                        $comparisons[$tahun] = [
-                            'tahun' => $tahun,
-                            'top_rs' => $topRs,
-                            'total_rs' => count($result['final_scores'])
-                        ];
-                    }
-                }
-            }
-        }
-        
-        require_once __DIR__ . '/../views/maut/compare.php';
-    }
-
     public function save() {
         $tahun = isset($_GET['tahun']) ? intval($_GET['tahun']) : null;
         
