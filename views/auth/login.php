@@ -66,26 +66,7 @@
         </small>
     </div>
 
-    <div class="row mt-4">
-        <div class="col-6">
-            <div class="card border-primary">
-                <div class="card-body text-center py-2">
-                    <i class="fas fa-user-shield text-primary"></i>
-                    <h6 class="mb-0 text-primary">Administrator</h6>
-                    <small class="text-muted">Admin</small>
-                </div>
-            </div>
-        </div>
-        <div class="col-6">
-            <div class="card border-success">
-                <div class="card-body text-center py-2">
-                    <i class="fas fa-user-cog text-success"></i>
-                    <h6 class="mb-0 text-success">Operator</h6>
-                    <small class="text-muted">Staff</small>
-                </div>
-            </div>
-        </div>
-    </div>
+
 </div>
 
 </body>
