@@ -251,10 +251,13 @@ INSERT INTO `rumah_sakit` (`id`, `kode_rs`, `nama_rs`, `alamat`, `created_at`, `
 CREATE TABLE `users` (
   `id` int NOT NULL,
   `username` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci NOT NULL,
+  `email` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci DEFAULT NULL,
   `password` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci NOT NULL,
   `nama_lengkap` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci NOT NULL,
   `jabatan` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci DEFAULT NULL,
   `status` enum('aktif','nonaktif') CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci DEFAULT 'aktif',
+  `reset_token` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci DEFAULT NULL,
+  `reset_token_expiry` datetime DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_swedish_ci;
@@ -263,8 +266,8 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `jabatan`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'admin', '$2y$10$QBEENpCDrf4RJ1dbyr4bd.RJpBwFHofSre4tfzHbnI4T1KOjCqnhu', 'Administrator Sistem', 'Admin', 'aktif', '2025-09-10 21:39:52', '2026-05-16 02:45:53');
+INSERT INTO `users` (`id`, `username`, `email`, `password`, `nama_lengkap`, `jabatan`, `status`, `reset_token`, `reset_token_expiry`, `created_at`, `updated_at`) VALUES
+(1, 'admin', NULL, '$2y$10$QBEENpCDrf4RJ1dbyr4bd.RJpBwFHofSre4tfzHbnI4T1KOjCqnhu', 'Administrator Sistem', 'Admin', 'aktif', NULL, NULL, '2025-09-10 21:39:52', '2026-05-16 02:45:53');
 
 --
 -- Indexes for dumped tables
@@ -304,7 +307,8 @@ ALTER TABLE `rumah_sakit`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `username` (`username`);
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `uniq_email` (`email`);
 
 --
 -- AUTO_INCREMENT for dumped tables

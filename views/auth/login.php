@@ -51,13 +51,17 @@
             <label for="password" class="form-label">Password</label>
             <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
         </div>
-        
+
+        <div class="text-end mb-3">
+            <a href="index.php?controller=Auth&action=forgotPassword" class="small">Lupa password?</a>
+        </div>
+
         <button type="submit" class="btn btn-primary w-100">Masuk</button>
     </form>
 
     <div class="text-center mt-4">
         <small class="text-muted">
-            Belum punya akun? 
+            Belum punya akun?
             <a href="index.php?controller=Auth&action=register">Daftar di sini</a>
         </small>
     </div>

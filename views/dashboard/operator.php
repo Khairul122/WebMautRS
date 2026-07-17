@@ -89,11 +89,11 @@
                                       <div class="card-body">
                                         <div class="d-flex">
                                           <div class="flex-grow-1">
-                                            <p class="mb-0">Total Penerima</p>
-                                            <h3 class="mb-2"><?= $stats['total_penerima'] ?></h3>
-                                            <p class="text-success mb-0">Data penerima</p>
+                                            <p class="mb-0">Total Rumah Sakit</p>
+                                            <h3 class="mb-2"><?= $stats['total_rumah_sakit'] ?></h3>
+                                            <p class="text-success mb-0">Data rumah sakit</p>
                                           </div>
-                                          <i class="mdi mdi-heart icon-lg text-primary ms-auto"></i>
+                                          <i class="mdi mdi-hospital-building icon-lg text-primary ms-auto"></i>
                                         </div>
                                       </div>
                                     </div>

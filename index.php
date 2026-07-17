@@ -8,6 +8,7 @@ define('VIEW_PATH', BASE_PATH . '/views/');
 define('ASSET_PATH', BASE_PATH . '/assets/');
 define('UPLOAD_PATH', BASE_PATH . '/foto_sekolah/'); 
 require_once 'koneksi.php';
+require_once 'config.php';
 
 $controller = isset($_GET['controller']) ? $_GET['controller'] : 'Auth';
 $action = isset($_GET['action']) ? $_GET['action'] : 'login';

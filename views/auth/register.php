@@ -132,6 +132,14 @@
                         </div>
                         
                         <div class="col-md-12 mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Email
+                            </label>
+                            <input type="email" name="email" class="form-control" placeholder="Masukkan email" required>
+                            <div class="form-text">Email digunakan untuk reset password</div>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
                             <label for="jabatan" class="form-label">
                                 <i class="fas fa-briefcase me-2"></i>Jabatan
                             </label>
